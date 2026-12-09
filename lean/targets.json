@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261209-215232-0EAE-ParryStringAttractorMinimum",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $k\\ge 2$ be an integer and let $c=(c_0,\\ldots,c_{k-1})$ have nonnegative integer entries with $c_0,c_{k-1}\\ge 1$. Assume that the word $d=c_0\\cdots c_{k-2}(c_{k-1}-1)$ is lexicographically at least as large as every cyclic rotation of $d$.\n\nOn the alphabet $\\{0,\\ldots,k-1\\}$, let $\\mu_c$ be the morphism defined by $\\mu_c(i)=0^{c_i}(i+1)$ for $0\\le i\\le k-2$ and $\\mu_c(k-1)=0^{c_{k-1}}$, where $0^t$ denotes $t$ copies of the letter $0$. Let $\\mathbf u=\\lim_{n\\to\\infty}\\mu_c^n(0)$ be the fixed point starting with $0$, and put $U_n=|\\mu_c^n(0)|$ for every $n\\ge 0$.\n\nA string attractor of a finite word is a set of its positions such that every nonempty contiguous factor has an occurrence within the word that contains a selected position. Let $s_{\\mathbf u}(m)$ be the minimum cardinality among all string attractors of the length-$m$ prefix of $\\mathbf u$.\n\nProve that for every integer $m\\ge 1$,\n$$\ns_{\\mathbf u}(m)=\n\\begin{cases}\ni+1 & \\text{if } U_i\\le m<U_{i+1}\\text{ for some integer }0\\le i\\le k-2,\\\\\nk & \\text{if } m\\ge U_{k-1}.\n\\end{cases}\n$$",
+          "title": "Gheeraert–Romana–Stipulanti Conjecture 42 on the string attractor profile of generic k-bonacci words",
+          "value": "The formula determines the optimum for every prefix from the iterate lengths, including the prefixes between the intervals where the paper’s designated position sets attain the minimum."
+        },
+        "zh": {
+          "statement": "设 $k\\ge 2$ 为整数，$c=(c_0,\\ldots,c_{k-1})$ 的各项均为非负整数，且 $c_0,c_{k-1}\\ge 1$。设系数词 $d=c_0\\cdots c_{k-2}(c_{k-1}-1)$ 按字典序不小于它的任一循环移位。\n\n在字母表 $\\{0,\\ldots,k-1\\}$ 上定义替换 $\\mu_c$。当 $0\\le i\\le k-2$ 时令 $\\mu_c(i)=0^{c_i}(i+1)$，并令 $\\mu_c(k-1)=0^{c_{k-1}}$，其中 $0^t$ 表示 $t$ 个字母 $0$ 拼接而成的词。令 $\\mathbf u=\\lim_{n\\to\\infty}\\mu_c^n(0)$ 为以 $0$ 开头的固定点，并对所有 $n\\ge 0$ 记 $U_n=|\\mu_c^n(0)|$。\n\n有限词的字符串吸引子是这个词的一组位置，要求每个非空连续因子在该词中至少有一次出现经过其中一个位置。记 $s_{\\mathbf u}(m)$ 为 $\\mathbf u$ 的长度为 $m$ 的前缀的所有字符串吸引子中，最小的基数。\n\n证明对于每个整数 $m\\ge 1$，有\n$$\ns_{\\mathbf u}(m)=\n\\begin{cases}\ni+1 & \\text{若某个整数 }0\\le i\\le k-2\\text{ 满足 }U_i\\le m<U_{i+1},\\\\\nk & \\text{若 }m\\ge U_{k-1}.\n\\end{cases}\n$$",
+          "title": "Gheeraert–Romana–Stipulanti 关于广义 k-bonacci 词前缀最小字符串吸引子大小的猜想 42",
+          "value": "这一公式用迭代词的长度确定每个前缀的最小吸引子大小，也适用于原文尚未证明指定位置集合能达到最小值的前缀长度。"
+        }
+      },
+      "source": {
+        "authors": [
+          "France Gheeraert",
+          "Giuseppe Romana",
+          "Manon Stipulanti"
+        ],
+        "locator": "§6, Conjecture 42, p. 21 and the note on known cases on p. 22 (printed and PDF pages). Definition 2 (p. 4) and (WH) after Eq. (1) (p. 5) give the substitution and its working hypotheses. Proposition 34(3) (p. 17) gives the cyclic condition. See the opening of §4 (p. 10) for string attractors and the opening of §6 (p. 18) for the profile.",
+        "path": "README.md",
+        "prior_credit": "Gheeraert, Romana and Stipulanti posed Conjecture 42. Their Corollaries 37 and 39 give partial cases. The cited TrureTuring theorem proves the unrestricted minimum for all coefficient vectors and positive prefix lengths in Conjecture 42.",
+        "revision": "f34cc54e0dd9c2dd9cbe94128a05eac24a691aa2",
+        "sha256": "2419cc4b9c6209d15dcbfb08f5f65cbbd349cb8cbddda8d6cfa969d1d734853e"
+      },
+      "state": "preparing",
+      "target_digest": "548ccb8b3304da13ac625f235c8980972b4c4d24107615898444cd5d597df67d"
+    }
+  }
 }
