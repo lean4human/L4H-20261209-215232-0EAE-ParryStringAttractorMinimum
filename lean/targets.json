@@ -24,6 +24,30 @@
           "value": "这一公式用迭代词的长度确定每个前缀的最小吸引子大小，也适用于原文尚未证明指定位置集合能达到最小值的前缀长度。"
         }
       },
+      "review": {
+        "boundary_cases": "Zero middle coefficients and equal rotations are permitted. For k equal to two there is one initial interval. The half-open bounds give each threshold to the interval starting there, including the terminal threshold.",
+        "correspondence": {
+          "conclusion": "The minimum equals i+1 on each half-open interval from U_i to U_{i+1} for i from zero to k-2, and equals k from U_{k-1} onward.",
+          "correspondence": "The nested growing finite iterates realize the fixed-point prefix. Adding one to Lean position indices gives the paper convention. Strict growth from U_0 equal to one makes the two Lean obligations equivalent to the paper cases.",
+          "definitions": "Definition 2 gives the morphism and its iterates. The openings of sections 4 and 6 define the substring occurrence condition and the unrestricted attractor minimum.",
+          "hypotheses": "The domain is every natural k at least two, every natural coefficient vector with positive first and last entries, and weak cyclic maximality of the adjusted word in Proposition 34(3).",
+          "reviewer": "site-review-K9ZQ3CxDbkCsqomqblRMyWgpUiSyFeVmzlWqvQmVNwk",
+          "scope": "The proposition is the affirmative, unrestricted profile formula for every admissible coefficient vector and all positive lengths. The general numeration-system question and the endpoint-restricted optimality classification are distinct.",
+          "source_statement": "Conjecture 42 in arXiv:2302.13647v2, section 6, page 21, gives the two values of the prefix attractor profile under (WH) and an equivalent condition of Proposition 34."
+        },
+        "dependencies": "Definition 2 and (WH) fix the original morphism and its fixed point. Proposition 34 equates its four stated conditions. Sections 4 and 6 supply the minimum semantics. The complete proof citation is D5.S1.Words.Attractors.result at revision 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+        "domains": "Alphabet and coefficients are represented by Fin k and a function into Nat. Iterate indices, prefix lengths, and factor coordinates are natural numbers. Attractors are finite sets of positions in the finite prefix.",
+        "evidence": {
+          "audit_sha256": "3022b8e472f072244029d2237a13a33769c3806835329dadcd7cdce0216f0c5c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2b90bfe34f3b7c5c474c2f2a46514e173a0c118843c7dab8060b91a65d249cf5"
+        },
+        "nonvacuity": "The vector (1,1) with k equal to two satisfies all assumptions and realizes both branches at lengths one and two. Full position sets witness attainable cardinalities for every finite prefix.",
+        "preparer": "site-publication-f34cc54e0dd9c2dd9cbe94128a05eac24a691aa2",
+        "reviewer": "site-review-K9ZQ3CxDbkCsqomqblRMyWgpUiSyFeVmzlWqvQmVNwk",
+        "source_sha256": "2419cc4b9c6209d15dcbfb08f5f65cbbd349cb8cbddda8d6cfa969d1d734853e",
+        "target_digest": "548ccb8b3304da13ac625f235c8980972b4c4d24107615898444cd5d597df67d"
+      },
       "source": {
         "authors": [
           "France Gheeraert",
@@ -36,7 +60,7 @@
         "revision": "f34cc54e0dd9c2dd9cbe94128a05eac24a691aa2",
         "sha256": "2419cc4b9c6209d15dcbfb08f5f65cbbd349cb8cbddda8d6cfa969d1d734853e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "548ccb8b3304da13ac625f235c8980972b4c4d24107615898444cd5d597df67d"
     }
   }
