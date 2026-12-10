@@ -1,0 +1,119 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $k\\ge 2$ be an integer and let $c=(c_0,\\ldots,c_{k-1})$ have nonnegative integer entries with $c_0,c_{k-1}\\ge 1$.",
+      "id": "working-hypotheses",
+      "lean_fragment": "  ∀ {k : Nat} (hk : 2 ≤ k) (c : Fin k → Nat),\n    1 ≤ c ⟨0, by omega⟩ →\n    1 ≤ c ⟨k - 1, by omega⟩ →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the word $d=c_0\\cdots c_{k-2}(c_{k-1}-1)$ is lexicographically at least as large as every cyclic rotation of $d$.",
+      "id": "weak-cyclic-maximality",
+      "lean_fragment": "def ParryStringAttractor.cyclicDigit {k : Nat} (c : Fin k → Nat) (a : Fin k) : Nat :=\n  if a.val + 1 = k then c a - 1 else c a\n\n/-- Proposition 34(3) allows equality with a cyclic rotation. -/\ndef ParryStringAttractor.CyclicMaximal {k : Nat} (c : Fin k → Nat) : Prop :=\n  ∀ r : Nat, (List.ofFn (ParryStringAttractor.cyclicDigit c)).rotate r ≤\n    List.ofFn (ParryStringAttractor.cyclicDigit c)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "On the alphabet $\\{0,\\ldots,k-1\\}$, let $\\mu_c$ be the morphism defined by $\\mu_c(i)=0^{c_i}(i+1)$ for $0\\le i\\le k-2$ and $\\mu_c(k-1)=0^{c_{k-1}}$, where $0^t$ denotes $t$ copies of the letter $0$.",
+      "id": "substitution",
+      "lean_fragment": "def ParryStringAttractor.cyclicMorphism {k : Nat} (hk : 0 < k) (c : Fin k → Nat)\n    (a : Fin k) : List (Fin k) :=\n  if h : a.val + 1 < k then\n    List.replicate (c a) ⟨0, hk⟩ ++ [⟨a.val + 1, h⟩]\n  else List.replicate (c a) ⟨0, hk⟩",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\mathbf u=\\lim_{n\\to\\infty}\\mu_c^n(0)$ be the fixed point starting with $0$, and put $U_n=|\\mu_c^n(0)|$ for every $n\\ge 0$.",
+      "id": "iterates-and-prefix",
+      "lean_fragment": "def ParryStringAttractor.morphismPower {Alphabet : Type*} (morphism : Alphabet → List Alphabet) :\n    Nat → List Alphabet → List Alphabet\n  | 0, word => word\n  | n + 1, word => (ParryStringAttractor.morphismPower morphism n word).flatMap morphism\n\n/-- The n-th iterate of the singleton word 0. -/\ndef ParryStringAttractor.cyclicWord {k : Nat} (hk : 0 < k) (c : Fin k → Nat)\n    (n : Nat) : List (Fin k) :=\n  ParryStringAttractor.morphismPower (ParryStringAttractor.cyclicMorphism hk c) n [⟨0, hk⟩]\n\n/-- The length U_n of the n-th iterate. -/\ndef ParryStringAttractor.cyclicLength {k : Nat} (hk : 0 < k) (c : Fin k → Nat) (n : Nat) : Nat :=\n  (ParryStringAttractor.cyclicWord hk c n).length\n\n/-- Under the working hypotheses, the m-th iterate supplies the length-m prefix. -/\ndef ParryStringAttractor.cyclicPrefix {k : Nat} (hk : 0 < k) (c : Fin k → Nat)\n    (m : Nat) : List (Fin k) :=\n  (ParryStringAttractor.cyclicWord hk c m).take m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A string attractor of a finite word is a set of its positions such that every nonempty contiguous factor has an occurrence within the word that contains a selected position. Let $s_{\\mathbf u}(m)$ be the minimum cardinality among all string attractors of the length-$m$ prefix of $\\mathbf u$.",
+      "id": "attractor-minimum",
+      "lean_fragment": "def ParryStringAttractor.IsAttractor {α : Type*} (w : List α) (S : Finset Nat) : Prop :=\n  S ⊆ Finset.range w.length ∧\n    ∀ (a l : Nat), 0 < l → a + l ≤ w.length →\n      ∃ (b p : Nat), b + l ≤ w.length ∧ p ∈ S ∧ b ≤ p ∧ p < b + l ∧\n        (w.drop a).take l = (w.drop b).take l\n\n/-- Minimum cardinality over all string attractors. The full set of positions is an attractor. -/\nnoncomputable def ParryStringAttractor.gamma {α : Type*} (w : List α) : Nat :=\n  sInf {n : Nat | ∃ S : Finset Nat, ParryStringAttractor.IsAttractor w S ∧ S.card = n}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every integer $m\\ge 1$,",
+      "id": "positive-prefix-length",
+      "lean_fragment": "    ∀ m : Nat, 0 < m →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "i+1 & \\text{if } U_i\\le m<U_{i+1}\\text{ for some integer }0\\le i\\le k-2,\\\\",
+      "id": "initial-intervals",
+      "lean_fragment": "      (∀ i : Nat, i ≤ k - 2 → ParryStringAttractor.cyclicLength (by omega) c i ≤ m →\n        m < ParryStringAttractor.cyclicLength (by omega) c (i + 1) →\n          ParryStringAttractor.gamma (ParryStringAttractor.cyclicPrefix (by omega) c m) = i + 1) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "k & \\text{if } m\\ge U_{k-1}.",
+      "id": "terminal-interval",
+      "lean_fragment": "      (ParryStringAttractor.cyclicLength (by omega) c (k - 1) ≤ m →\n        ParryStringAttractor.gamma (ParryStringAttractor.cyclicPrefix (by omega) c m) = k)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f34cc54e0dd9c2dd9cbe94128a05eac24a691aa2",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition formalizes the original alphabet and unrestricted minimum and specifies its exact value at every positive length, including the terminal constant range.",
+      "credit": "France Gheeraert, Giuseppe Romana and Manon Stipulanti posed Conjecture 42 and gave partial cases in Corollaries 37 and 39. The fixed TrureTuring result is the complete formal proof citation.",
+      "motivation": "The lengths of the iterates of a generic k-bonacci substitution identify when each prefix needs more positions in a smallest string attractor.",
+      "statement": "Let $k\\ge 2$ be an integer and let $c=(c_0,\\ldots,c_{k-1})$ have nonnegative integer entries with $c_0,c_{k-1}\\ge 1$. Assume that the word $d=c_0\\cdots c_{k-2}(c_{k-1}-1)$ is lexicographically at least as large as every cyclic rotation of $d$.\n\nOn the alphabet $\\{0,\\ldots,k-1\\}$, let $\\mu_c$ be the morphism defined by $\\mu_c(i)=0^{c_i}(i+1)$ for $0\\le i\\le k-2$ and $\\mu_c(k-1)=0^{c_{k-1}}$, where $0^t$ denotes $t$ copies of the letter $0$. Let $\\mathbf u=\\lim_{n\\to\\infty}\\mu_c^n(0)$ be the fixed point starting with $0$, and put $U_n=|\\mu_c^n(0)|$ for every $n\\ge 0$.\n\nA string attractor of a finite word is a set of its positions such that every nonempty contiguous factor has an occurrence within the word that contains a selected position. Let $s_{\\mathbf u}(m)$ be the minimum cardinality among all string attractors of the length-$m$ prefix of $\\mathbf u$.\n\nProve that for every integer $m\\ge 1$,\n$$\ns_{\\mathbf u}(m)=\n\\begin{cases}\ni+1 & \\text{if } U_i\\le m<U_{i+1}\\text{ for some integer }0\\le i\\le k-2,\\\\\nk & \\text{if } m\\ge U_{k-1}.\n\\end{cases}\n$$",
+      "title": "Gheeraert–Romana–Stipulanti Conjecture 42 on the string attractor profile of generic k-bonacci words"
+    },
+    "zh": {
+      "contribution": "冻结命题保留原字母表及对全部吸引子取最小值的定义，刻画每个正长度前缀的精确最小值及最终的常值区间。",
+      "credit": "France Gheeraert、Giuseppe Romana 和 Manon Stipulanti 提出猜想 42，并在推论 37 和 39 得到部分情形。完整形式化证明引用固定版本的 TrureTuring 定理。",
+      "motivation": "广义 k-bonacci 替换的迭代词长度给出前缀最小字符串吸引子大小发生变化的分界。",
+      "statement": "设 $k\\ge 2$ 为整数，$c=(c_0,\\ldots,c_{k-1})$ 的各项均为非负整数，且 $c_0,c_{k-1}\\ge 1$。设系数词 $d=c_0\\cdots c_{k-2}(c_{k-1}-1)$ 按字典序不小于它的任一循环移位。\n\n在字母表 $\\{0,\\ldots,k-1\\}$ 上定义替换 $\\mu_c$。当 $0\\le i\\le k-2$ 时令 $\\mu_c(i)=0^{c_i}(i+1)$，并令 $\\mu_c(k-1)=0^{c_{k-1}}$，其中 $0^t$ 表示 $t$ 个字母 $0$ 拼接而成的词。令 $\\mathbf u=\\lim_{n\\to\\infty}\\mu_c^n(0)$ 为以 $0$ 开头的固定点，并对所有 $n\\ge 0$ 记 $U_n=|\\mu_c^n(0)|$。\n\n有限词的字符串吸引子是这个词的一组位置，要求每个非空连续因子在该词中至少有一次出现经过其中一个位置。记 $s_{\\mathbf u}(m)$ 为 $\\mathbf u$ 的长度为 $m$ 的前缀的所有字符串吸引子中，最小的基数。\n\n证明对于每个整数 $m\\ge 1$，有\n$$\ns_{\\mathbf u}(m)=\n\\begin{cases}\ni+1 & \\text{若某个整数 }0\\le i\\le k-2\\text{ 满足 }U_i\\le m<U_{i+1},\\\\\nk & \\text{若 }m\\ge U_{k-1}.\n\\end{cases}\n$$",
+      "title": "Gheeraert–Romana–Stipulanti 关于广义 k-bonacci 词前缀最小字符串吸引子大小的猜想 42"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-215232-0EAE-ParryStringAttractorMinimum",
+  "review_scope": {
+    "boundary_cases": "Zero middle coefficients and equal rotations are permitted. For k equal to two there is one initial interval. The half-open bounds give each threshold to the interval starting there, including the terminal threshold.",
+    "correspondence": {
+      "conclusion": "The minimum equals i+1 on each half-open interval from U_i to U_{i+1} for i from zero to k-2, and equals k from U_{k-1} onward.",
+      "correspondence": "The nested growing finite iterates realize the fixed-point prefix. Adding one to Lean position indices gives the paper convention. Strict growth from U_0 equal to one makes the two Lean obligations equivalent to the paper cases.",
+      "definitions": "Definition 2 gives the morphism and its iterates. The openings of sections 4 and 6 define the substring occurrence condition and the unrestricted attractor minimum.",
+      "hypotheses": "The domain is every natural k at least two, every natural coefficient vector with positive first and last entries, and weak cyclic maximality of the adjusted word in Proposition 34(3).",
+      "reviewer": "site-review-K9ZQ3CxDbkCsqomqblRMyWgpUiSyFeVmzlWqvQmVNwk",
+      "scope": "The proposition is the affirmative, unrestricted profile formula for every admissible coefficient vector and all positive lengths. The general numeration-system question and the endpoint-restricted optimality classification are distinct.",
+      "source_statement": "Conjecture 42 in arXiv:2302.13647v2, section 6, page 21, gives the two values of the prefix attractor profile under (WH) and an equivalent condition of Proposition 34."
+    },
+    "dependencies": "Definition 2 and (WH) fix the original morphism and its fixed point. Proposition 34 equates its four stated conditions. Sections 4 and 6 supply the minimum semantics. The complete proof citation is D5.S1.Words.Attractors.result at revision 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+    "domains": "Alphabet and coefficients are represented by Fin k and a function into Nat. Iterate indices, prefix lengths, and factor coordinates are natural numbers. Attractors are finite sets of positions in the finite prefix.",
+    "nonvacuity": "The vector (1,1) with k equal to two satisfies all assumptions and realizes both branches at lengths one and two. Full position sets witness attainable cardinalities for every finite prefix.",
+    "preparer": "site-publication-f34cc54e0dd9c2dd9cbe94128a05eac24a691aa2",
+    "reviewer": "site-review-K9ZQ3CxDbkCsqomqblRMyWgpUiSyFeVmzlWqvQmVNwk",
+    "source_sha256": "2419cc4b9c6209d15dcbfb08f5f65cbbd349cb8cbddda8d6cfa969d1d734853e",
+    "target_digest": "548ccb8b3304da13ac625f235c8980972b4c4d24107615898444cd5d597df67d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "France Gheeraert",
+      "Giuseppe Romana",
+      "Manon Stipulanti"
+    ],
+    "locator": "§6, Conjecture 42, p. 21 and the note on known cases on p. 22 (printed and PDF pages). Definition 2 (p. 4) and (WH) after Eq. (1) (p. 5) give the substitution and its working hypotheses. Proposition 34(3) (p. 17) gives the cyclic condition. See the opening of §4 (p. 10) for string attractors and the opening of §6 (p. 18) for the profile.",
+    "path": "README.md",
+    "prior_credit": "Gheeraert, Romana and Stipulanti posed Conjecture 42. Their Corollaries 37 and 39 give partial cases. The cited TrureTuring theorem proves the unrestricted minimum for all coefficient vectors and positive prefix lengths in Conjecture 42.",
+    "revision": "f34cc54e0dd9c2dd9cbe94128a05eac24a691aa2",
+    "sha256": "2419cc4b9c6209d15dcbfb08f5f65cbbd349cb8cbddda8d6cfa969d1d734853e"
+  },
+  "source_digest": "2419cc4b9c6209d15dcbfb08f5f65cbbd349cb8cbddda8d6cfa969d1d734853e",
+  "sources": {
+    "README.md": {
+      "sha256": "2419cc4b9c6209d15dcbfb08f5f65cbbd349cb8cbddda8d6cfa969d1d734853e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The substitution of Definition 2 on the original alphabet. -/\ndef ParryStringAttractor.cyclicMorphism {k : Nat} (hk : 0 < k) (c : Fin k → Nat)\n    (a : Fin k) : List (Fin k) :=\n  if h : a.val + 1 < k then\n    List.replicate (c a) ⟨0, hk⟩ ++ [⟨a.val + 1, h⟩]\n  else List.replicate (c a) ⟨0, hk⟩\n\n/-- The adjusted coefficient word decreases only its last digit. -/\ndef ParryStringAttractor.cyclicDigit {k : Nat} (c : Fin k → Nat) (a : Fin k) : Nat :=\n  if a.val + 1 = k then c a - 1 else c a\n\n/-- Proposition 34(3) allows equality with a cyclic rotation. -/\ndef ParryStringAttractor.CyclicMaximal {k : Nat} (c : Fin k → Nat) : Prop :=\n  ∀ r : Nat, (List.ofFn (ParryStringAttractor.cyclicDigit c)).rotate r ≤\n    List.ofFn (ParryStringAttractor.cyclicDigit c)\n\n/-- Iterate a substitution extended to finite words by concatenation. -/\ndef ParryStringAttractor.morphismPower {Alphabet : Type*} (morphism : Alphabet → List Alphabet) :\n    Nat → List Alphabet → List Alphabet\n  | 0, word => word\n  | n + 1, word => (ParryStringAttractor.morphismPower morphism n word).flatMap morphism\n\n/-- The n-th iterate of the singleton word 0. -/\ndef ParryStringAttractor.cyclicWord {k : Nat} (hk : 0 < k) (c : Fin k → Nat)\n    (n : Nat) : List (Fin k) :=\n  ParryStringAttractor.morphismPower (ParryStringAttractor.cyclicMorphism hk c) n [⟨0, hk⟩]\n\n/-- The length U_n of the n-th iterate. -/\ndef ParryStringAttractor.cyclicLength {k : Nat} (hk : 0 < k) (c : Fin k → Nat) (n : Nat) : Nat :=\n  (ParryStringAttractor.cyclicWord hk c n).length\n\n/-- Under the working hypotheses, the m-th iterate supplies the length-m prefix. -/\ndef ParryStringAttractor.cyclicPrefix {k : Nat} (hk : 0 < k) (c : Fin k → Nat)\n    (m : Nat) : List (Fin k) :=\n  (ParryStringAttractor.cyclicWord hk c m).take m\n\n/-- Each nonempty factor has an occurrence in the word that meets S. -/\ndef ParryStringAttractor.IsAttractor {α : Type*} (w : List α) (S : Finset Nat) : Prop :=\n  S ⊆ Finset.range w.length ∧\n    ∀ (a l : Nat), 0 < l → a + l ≤ w.length →\n      ∃ (b p : Nat), b + l ≤ w.length ∧ p ∈ S ∧ b ≤ p ∧ p < b + l ∧\n        (w.drop a).take l = (w.drop b).take l\n\n/-- Minimum cardinality over all string attractors. The full set of positions is an attractor. -/\nnoncomputable def ParryStringAttractor.gamma {α : Type*} (w : List α) : Nat :=\n  sInf {n : Nat | ∃ S : Finset Nat, ParryStringAttractor.IsAttractor w S ∧ S.card = n}\n\n/-- Gheeraert–Romana–Stipulanti, arXiv:2302.13647v2, Conjecture 42. -/\ndef wishpool_target_prop : Prop :=\n  ∀ {k : Nat} (hk : 2 ≤ k) (c : Fin k → Nat),\n    1 ≤ c ⟨0, by omega⟩ →\n    1 ≤ c ⟨k - 1, by omega⟩ →\n    ParryStringAttractor.CyclicMaximal c →\n    ∀ m : Nat, 0 < m →\n      (∀ i : Nat, i ≤ k - 2 → ParryStringAttractor.cyclicLength (by omega) c i ≤ m →\n        m < ParryStringAttractor.cyclicLength (by omega) c (i + 1) →\n          ParryStringAttractor.gamma (ParryStringAttractor.cyclicPrefix (by omega) c m) = i + 1) ∧\n      (ParryStringAttractor.cyclicLength (by omega) c (k - 1) ≤ m →\n        ParryStringAttractor.gamma (ParryStringAttractor.cyclicPrefix (by omega) c m) = k)\n",
+    "state": "preparing",
+    "target_digest": "548ccb8b3304da13ac625f235c8980972b4c4d24107615898444cd5d597df67d"
+  },
+  "target_id": "proposition"
+}
