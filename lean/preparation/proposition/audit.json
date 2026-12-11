@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "For k equal to two the endpoints remain distinct and there are no intermediate coefficients. For larger k a middle coefficient may be zero.",
+      "clause": "working-hypotheses",
+      "conclusion": "The two minimum equalities apply to each admissible vector. The domain clauses supply the hypotheses for the fixed point and its prefix lengths.",
+      "definitions": "Fin k indexes exactly the natural letters from zero to k minus one. The natural codomain of c enforces entrywise nonnegativity.",
+      "dependencies": "The coefficient domain uses Definition 2 on page 4 and (WH) on page 5. The proof fields for the two indices certify membership in Fin k.",
+      "hypotheses": "Definition 2 gives k at least two and equation (WH) gives positivity of exactly the first and last coefficients. Middle entries can vanish.",
+      "nonvacuity": "The vector c equal to (1,1) with k equal to two meets both endpoint bounds, and its adjusted word (1,0) meets the rotation condition.",
+      "quantifiers": "All natural alphabet sizes k at least two and every vector c on Fin k are quantified before any prefix length is chosen.",
+      "scope_and_credit": "The working hypotheses belong to Gheeraert, Romana and Stipulanti and govern the full parameter domain used in their Conjecture 42.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality with a rotation is admissible. A proper power of a shorter word can meet the hypothesis, and rotations through full periods repeat.",
+      "clause": "weak-cyclic-maximality",
+      "conclusion": "Proposition 34 gives equivalent hypotheses under (WH). Taking its third condition supplies the same parameter scope for both profile equalities.",
+      "definitions": "List.ofFn forms the coefficients in increasing Fin k order. cyclicDigit decreases the terminal entry by one, and the list order compares the first differing entry.",
+      "dependencies": "Proposition 34(3) on page 17 identifies the word compared among its conjugates. Its equivalence with assertions (1), (2) and (4) is used under (WH).",
+      "hypotheses": "The original last coefficient is positive, so its natural subtraction agrees with the paper. Every rotated list is at most the adjusted list.",
+      "nonvacuity": "With k equal to two and c equal to (1,2), the adjusted word is (1,1), so all rotations satisfy the weak inequality by equality.",
+      "quantifiers": "The rotation inequality holds for every natural shift r, covering all rotations of the length-k adjusted word including shift zero.",
+      "scope_and_credit": "The original authors establish the equivalence in Proposition 34. The profile conjecture assumes the equivalent conditions for the original coefficients.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A nonterminal coefficient equal to zero gives a singleton successor. The terminal letter always maps to its block of zeros.",
+      "clause": "substitution",
+      "conclusion": "The iterate lengths and prefixes in the profile equalities are computed with Definition 2 on the original alphabet.",
+      "definitions": "List.replicate produces the block of c(i) zeros. Appending the singleton successor gives its literal image for each nonterminal letter.",
+      "dependencies": "Definition 2 on page 4 specifies both images. The successor inequality in Lean distinguishes the nonterminal letters from the terminal one.",
+      "hypotheses": "The domain k at least two contains zero and a nonterminal starting letter. The terminal coefficient supplies a nonempty image for the terminal letter.",
+      "nonvacuity": "For k equal to two and c equal to (1,1), the images of zero and one are the words 01 and 0, respectively.",
+      "quantifiers": "The substitution is defined on every letter of Fin k and extends to finite words by concatenating the images in their original order.",
+      "scope_and_credit": "The paper names this family generic k-bonacci morphisms. The frozen target presents that same substitution using lists.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero-th iterate is the singleton zero with U_0 equal to one. The first fixed-point prefix has one letter.",
+      "clause": "iterates-and-prefix",
+      "conclusion": "The iterates are nested and have lengths U_n at least n+1. Taking m letters from iterate m therefore returns the length-m prefix of the fixed point.",
+      "definitions": "morphismPower begins with the input word and applies one concatenated substitution at each successor. cyclicWord starts the iteration at the singleton zero.",
+      "dependencies": "Definition 2 and the discussion of (WH) define the fixed point. The nesting and length properties are also stated in cyclic_iterate_structure at lines 75–86 of the pinned file.",
+      "hypotheses": "The first coefficient makes the substitution prolongable on zero. The last coefficient makes the substitution non-erasing on the whole alphabet.",
+      "nonvacuity": "Every finite positive length occurs as a prefix length since strict growth and nesting give arbitrarily long compatible iterates.",
+      "quantifiers": "Iterate words and their lengths are defined for every n at least zero. The length-m prefix is represented at each positive m in the target.",
+      "scope_and_credit": "The paper supplies the infinite fixed-point interpretation. The finite Lean representation computes the same prefixes by truncating a long enough iterate.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A factor of length one requires a selected occurrence of its letter. A full-length factor has only the occurrence starting at zero.",
+      "clause": "attractor-minimum",
+      "conclusion": "The infimum is an attained natural minimum. Equality to the specified value gives both a lower bound for every attractor and an attractor attaining that size.",
+      "definitions": "IsAttractor restricts the selected positions to Finset.range and encodes factor equality by drop and take. gamma takes the infimum of the attainable cardinalities.",
+      "dependencies": "The opening of section 4 defines attractors and its one-based position convention. The opening of section 6 defines the unrestricted minimum cardinality.",
+      "hypotheses": "Both occurrence intervals lie within the same finite prefix. The selected positions may be any subset of its positions.",
+      "nonvacuity": "The full position set is always an attractor, witnessed by the original occurrence and its first position for each nonempty factor.",
+      "quantifiers": "Each starting offset and strictly positive factor length within the word admits equal factor text at an in-bounds occurrence crossing some selected position.",
+      "scope_and_credit": "Adding one maps Lean positions to the paper positions and preserves crossing. The minimum in Conjecture 42 is over all attractors of the prefix.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The paper defines the profile at m at least one. Lean uses zero less than m, with the first allowed value equal to U_0.",
+      "clause": "positive-prefix-length",
+      "conclusion": "For each positive m the target requires the conjunction of the applicable initial-interval equalities and the terminal-interval equality.",
+      "definitions": "The natural number m counts letters in the finite prefix, and s_u(m) evaluates the attractor minimum of that prefix.",
+      "dependencies": "Section 6 on page 18 sets the positive domain of the profile, and Conjecture 42 on page 21 states its two cases.",
+      "hypotheses": "The positive-length implication follows the two endpoint bounds and the weak rotation hypothesis in the frozen proposition.",
+      "nonvacuity": "The length-one prefix occurs for each admissible vector because the limit starts with zero and its nested iterates grow without bound.",
+      "quantifiers": "For every admissible alphabet and coefficient vector, both profile obligations are imposed for every natural prefix length m strictly above zero.",
+      "scope_and_credit": "The paper conjectures the profile at all positive lengths. Its page 22 note identifies small and infinitely many further known lengths as partial cases.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At m equal to U_i the i-th interval applies. At m equal to U_{i+1} the next interval applies, with the terminal branch taking over at U_{k-1}.",
+      "clause": "initial-intervals",
+      "conclusion": "The exact minimum is i plus one on every initial interval. Strict growth makes the intervals disjoint and connects their union to the final threshold.",
+      "definitions": "cyclicLength is U_i when applied to i and U_{i+1} when applied to i+1. gamma evaluates the unrestricted minimum of the corresponding prefix.",
+      "dependencies": "The top row of the display in Conjecture 42 supplies this value and interval. The iterate lengths are those of Definition 2.",
+      "hypotheses": "The lower bound U_i at most m is inclusive and the upper bound m strictly below U_{i+1} is exclusive. The index starts at zero.",
+      "nonvacuity": "Strict growth makes every interval contain its left endpoint. At i equal to zero and m equal to one the equation gives the value one.",
+      "quantifiers": "For every natural i at most k minus two and every positive m that falls within its interval, the first equality must hold.",
+      "scope_and_credit": "Corollary 37 and the page 22 note describe the ranges already known in the source. The frozen proposition includes the original piecewise formula in full.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The final case applies at m equal to U_{k-1}. With k equal to two, it follows the single initial interval starting at U_0.",
+      "clause": "terminal-interval",
+      "conclusion": "Every prefix at or beyond the threshold has unrestricted minimum exactly k, including lengths between canonical attractor intervals.",
+      "definitions": "The threshold is the length of the iterate indexed by k minus one. The output k is the size of the original alphabet.",
+      "dependencies": "The bottom row of Conjecture 42 supplies the terminal value. The pinned result states this implication at lines 453–454.",
+      "hypotheses": "The last branch includes equality with the threshold and has no upper bound. It uses the same working and rotation assumptions as the first branch.",
+      "nonvacuity": "For c equal to (1,1) the threshold is U_1 equal to two, and every length from two onwards occurs in the fixed point.",
+      "quantifiers": "For every admissible k and c, every positive m at least U_{k-1} falls under the final equality.",
+      "scope_and_credit": "Corollary 39 gives a coefficient subfamily. The complete all-length and all-admissible-vector theorem is the recorded TrureTuring solution.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2b90bfe34f3b7c5c474c2f2a46514e173a0c118843c7dab8060b91a65d249cf5",
+  "repository": "lean4human/L4H-20261209-215232-0EAE-ParryStringAttractorMinimum",
+  "reviewer_operation": "site-review-K9ZQ3CxDbkCsqomqblRMyWgpUiSyFeVmzlWqvQmVNwk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Definition 2 and (WH) account for the entire alphabet, coefficient domain, substitution and fixed point. Proposition 34(3) supplies the equivalent weak rotation condition. The sections 4 and 6 definitions fix the unrestricted cardinality minimum and its positive length domain. The two displayed rows of Conjecture 42 cover every positive length because U_0 equals one and the iterate lengths increase strictly. The frozen target retains both exact equalities for every admissible input. The publication translations, frozen manuscript and frozen Target were compared on this same proposition.",
+  "source_digest": "2419cc4b9c6209d15dcbfb08f5f65cbbd349cb8cbddda8d6cfa969d1d734853e",
+  "target_id": "proposition"
+}
